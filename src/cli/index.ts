@@ -59,11 +59,9 @@ if (require.main !== module) {
 
 		const get = (key: keyof Config, isOwnValue: boolean) => {
 			const dashed = "--" + upperToDash(key);
-			const value = isOwnValue ? hasKey(args, dashed) : (getKeyValue(args, dashed) || config[key]) ?? undefined;
-			if (value !== undefined) {
-				return value;
-			}
-			return undefined;
+			// Leave absent flags unset so the compiler can use the config file.
+			if (isOwnValue) return hasKey(args, dashed) || undefined;
+			return getKeyValue(args, dashed) || config[key];
 		};
 
 		const markdownIncludes = await create_compiler({
